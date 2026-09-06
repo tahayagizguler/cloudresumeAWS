@@ -115,6 +115,35 @@
             margin-bottom: 20px;
         }
 
+        /* Small header nav above the name */
+        .top-menu {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        .top-menu a {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 6px 8px;
+            border-radius: 6px;
+            transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+        }
+
+        .top-menu a:hover {
+            color: var(--text);
+            background: rgba(37, 99, 235, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .right-top-menu {
+            margin-bottom: 18px;
+        }
+
         .name {
             font-size: clamp(48px, 5vw, 80px);
             font-weight: 800;
@@ -916,6 +945,7 @@
                     Passionate about IaC, observability, and building things
                     that don't break at 3am.
                 </p>
+                <p style="font-size:13px; color:var(--text-muted); margin-top:12px;">GCP Digital Leader &middot; Microsoft Certified: Azure Fundamentals (AZ-900)</p>
                 <hr style="border: none; border-top: 1px solid var(--card-border); margin: 24px 0;">
 
                 <!-- Blog Section (Left Panel) -->
@@ -983,6 +1013,13 @@
         <!-- Right Panel (Scrollable) -->
         <main class="right-panel">
             <!-- Projects Section -->
+            <nav class="top-menu right-top-menu" aria-label="Quick navigation">
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#contact">Contact</a>
+            </nav>
             <section class="section" id="projects">
                 <h2 class="section-title">Projects</h2>
                 <div class="projects-grid">
@@ -1368,6 +1405,19 @@
             <section class="section" id="experience">
                 <h2 class="section-title">Experience</h2>
                 <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <div class="timeline-title-group">
+                                    <h3 class="timeline-role">Cloud Engineer</h3>
+                                    <span class="timeline-company">@ P3 Group</span>
+                                </div>
+                                <span class="timeline-date">Aug 2026 – Present</span>
+                            </div>
+                            <ul class="timeline-bullets">
+                                <li>Joined P3 Group as a Cloud Engineer, focusing on multi-cloud automation and platform reliability.</li>
+                                <li>Earned GCP Digital Leader and Microsoft Azure Fundamentals (AZ-900) certifications.</li>
+                            </ul>
+                        </div>
                     <div class="timeline-item">
                         <div class="timeline-header">
                             <div class="timeline-title-group">
@@ -1416,6 +1466,10 @@
                                 <img src="https://cdn.simpleicons.org/googlecloud/60a5fa" alt="GCP" onerror="this.style.display='none'">
                                 GCP
                             </span>
+                                <span class="tech-badge">
+                                    <img src="https://cdn.simpleicons.org/microsoftazure/60a5fa" alt="Azure" onerror="this.style.display='none'">
+                                    Azure
+                                </span>
                         </div>
                     </div>
                     <div class="skill-group">
@@ -1532,6 +1586,36 @@
             </section>
 
             <!-- Contact Footer -->
+            <section class="section" id="certifications">
+                <h2 class="section-title">Certifications</h2>
+                <div class="projects-grid">
+                    <div class="project-card" style="cursor: default;">
+                        <h3 class="project-title">GCP Digital Leader</h3>
+                        <p class="project-desc">Google Cloud Digital Leader — Issued Aug 2026.</p>
+                        <div class="project-tech">
+                            <a href="https://www.credly.com/badges/800146bf-e013-43fa-856f-4b094d72cbc1/linked_in_profile" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;">
+                                <span class="tech-badge">
+                                    <img src="https://cdn.simpleicons.org/googlecloud/60a5fa" alt="GCP" onerror="this.style.display='none'">
+                                    View credential
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-card" style="cursor: default;">
+                        <h3 class="project-title">Microsoft Azure Fundamentals (AZ-900)</h3>
+                        <p class="project-desc">AZ-900 — Issued Aug 2026.</p>
+                        <div class="project-tech">
+                            <a href="https://learn.microsoft.com/en-us/users/yazgler-6110/credentials/61b1801d43bb47a1?ref=https%3A%2F%2Fwww.linkedin.com%2F" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;">
+                                <span class="tech-badge">
+                                    <img src="https://cdn.simpleicons.org/microsoftazure/60a5fa" alt="Azure" onerror="this.style.display='none'">
+                                    View credential
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
             <footer class="contact-footer" id="contact">
                 <p class="contact-tagline">Let's build something reliable.</p>
                 <a href="https://www.linkedin.com/in/tahayagizguler" target="_blank" rel="noopener noreferrer" class="email-button">Get in Touch</a>
