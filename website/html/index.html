@@ -15,7 +15,7 @@
     <title>Taha Yağız Güler - DevOps / Cloud Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -926,6 +926,101 @@
                 font-size: 10px;
             }
         }
+
+        /* ===== Small additions on top of the original design ===== */
+        .name {
+            font-weight: 300;
+            letter-spacing: -0.04em;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-weight: 400;
+            letter-spacing: -0.03em;
+        }
+
+        /* tighter left-panel spacing so the blog list gets more room */
+        .left-panel {
+            padding: 44px 50px 32px;
+        }
+
+        .left-top hr {
+            margin: 18px 0 !important;
+        }
+
+        .left-bottom {
+            padding-top: 20px;
+        }
+
+        .live-clock {
+            margin-bottom: 16px;
+        }
+
+        .left-panel .blog-item-title {
+            font-size: 14px;
+        }
+
+        .timeline-summary {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #d1d5db;
+            margin-bottom: 10px;
+            max-width: 72ch;
+        }
+
+        /* stepped roles inside one company */
+        .role-steps {
+            display: grid;
+            gap: 22px;
+            margin-top: 6px;
+            padding-left: 22px;
+            border-left: 1px dashed rgba(37, 99, 235, 0.4);
+        }
+
+        .role-step {
+            position: relative;
+        }
+
+        .role-step::before {
+            content: '';
+            position: absolute;
+            left: -27px;
+            top: 7px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 2px solid var(--accent);
+        }
+
+        .role-step-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .role-step-title {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        @media (max-width: 768px) {
+            .left-panel {
+                padding: 44px 20px 28px;
+            }
+
+            .left-panel .blog-list {
+                max-height: 440px;
+            }
+
+            .left-panel .blog-item {
+                flex-shrink: 0;
+            }
+        }
     </style>
 </head>
 <body>
@@ -945,11 +1040,11 @@
                     Passionate about IaC, observability, and building things
                     that don't break at 3am.
                 </p>
-                <p style="font-size:13px; color:var(--text-muted); margin-top:12px;">GCP Digital Leader &middot; Microsoft Certified: Azure Fundamentals (AZ-900)</p>
+                <p style="font-size:13px; color:var(--text-muted); margin-top:12px;">Microsoft Certified: Azure Administrator Associate (AZ-104) &middot; GCP Digital Leader &middot; Azure Fundamentals (AZ-900)</p>
                 <hr style="border: none; border-top: 1px solid var(--card-border); margin: 24px 0;">
 
                 <!-- Blog Section (Left Panel) -->
-                <div class="blog-section">
+                <div class="blog-section" id="blog">
                     <p class="blog-label">Blog</p>
                     <div class="blog-list" id="left-blog-container">
                         <!-- Skeleton loading state -->
@@ -1012,14 +1107,76 @@
 
         <!-- Right Panel (Scrollable) -->
         <main class="right-panel">
-            <!-- Projects Section -->
             <nav class="top-menu right-top-menu" aria-label="Quick navigation">
-                <a href="#projects">Projects</a>
                 <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
                 <a href="#skills">Skills</a>
                 <a href="#certifications">Certifications</a>
                 <a href="#contact">Contact</a>
             </nav>
+            <!-- Experience Section -->
+            <section class="section" id="experience">
+                <h2 class="section-title">Experience</h2>
+                <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <div class="timeline-title-group">
+                                    <h3 class="timeline-role">Cloud / DevOps Engineer</h3>
+                                    <span class="timeline-company">@ P3 Group · Remote</span>
+                                </div>
+                                <span class="timeline-date">Sep 2026 – Present</span>
+                            </div>
+                            <p class="timeline-summary">Cloud and data engineering for P3's network benchmarking business: automating the path from raw drive-test measurements to customer deliverables, and building the platform behind them.</p>
+                            <ul class="timeline-bullets">
+                                <li>Built automated Python pipelines on Azure that turn raw drive-test data into customer deliverables for benchmark campaigns in 10+ countries, including parallel processing of large campaigns (~22k sequences, ~110 GB).</li>
+                                <li>Developed a Databricks ingestion pipeline that converts Layer-2/Layer-3 signalling data into analytics-ready tables for reporting teams.</li>
+                                <li>Managed campaign data on Azure Blob Storage with role-based access control and validated, zero-loss staging-to-production migrations.</li>
+                                <li>Developed the Campaigns feature end to end on P3 AI Engine (FastAPI, React/TypeScript), integrating it with Blob Storage and ClickHouse, and delivering through Azure DevOps CI/CD.</li>
+                                <li>Building a Claude-based agentic testing framework that tests the platform across front end, back end, load, security and UX.</li>
+                            </ul>
+                        </div>
+                    <!-- Jotform: intern -> engineer as one company block -->
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <div class="timeline-title-group">
+                                <h3 class="timeline-role">Jotform</h3>
+                                <span class="timeline-company">DevOps Intern → DevOps Engineer · Istanbul</span>
+                            </div>
+                            <span class="timeline-date">Jul 2023 – Aug 2024</span>
+                        </div>
+                        <div class="role-steps">
+                            <div class="role-step">
+                                <div class="role-step-head">
+                                    <h4 class="role-step-title">DevOps Engineer</h4>
+                                    <span class="timeline-date">Nov 2023 – Aug 2024</span>
+                                </div>
+                                <p class="timeline-summary">Infrastructure and platform reliability work, focused on automating manual processes, standardizing environments and fixing production bottlenecks.</p>
+                                <ul class="timeline-bullets">
+                                    <li>Built an automation tool in Go that replaced the manual PR review checks for performance test results, validating them automatically with 100% accuracy and taking a repetitive, error-prone step out of the review process.</li>
+                                    <li>Migrated legacy GCP infrastructure to Terraform, bringing manually configured resources under infrastructure as code and making changes reviewable and repeatable.</li>
+                                    <li>Standardized environments across development stages with Terraform, achieving 100% consistency between stages and significantly reducing manual configuration errors.</li>
+                                    <li>Investigated and resolved production bottlenecks in RabbitMQ and the database, improving uptime and application responsiveness.</li>
+                                    <li>Carried the Terraform, CI/CD and automation practices from the internship over to production systems.</li>
+                                </ul>
+                            </div>
+                            <div class="role-step">
+                                <div class="role-step-head">
+                                    <h4 class="role-step-title">DevOps Intern</h4>
+                                    <span class="timeline-date">Jul 2023 – Nov 2023</span>
+                                </div>
+                                <p class="timeline-summary">Started my career at Jotform, combining low-level Linux fundamentals with hands-on infrastructure automation.</p>
+                                <ul class="timeline-bullets">
+                                    <li>Built a Linux From Scratch system to strengthen low-level Linux knowledge, which supported all later infrastructure automation work.</li>
+                                    <li>Automated server provisioning with Terraform and Ansible, so servers could be created and configured consistently instead of by hand.</li>
+                                    <li>Optimized CI/CD pipelines alongside the provisioning automation, reducing manual setup time by ~80%.</li>
+                                    <li>Implemented the infrastructure on Google Cloud Platform (GCP) and presented it to the engineering team.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <section class="section" id="projects">
                 <h2 class="section-title">Projects</h2>
                 <div class="projects-grid">
@@ -1401,54 +1558,6 @@
                 </div>
             </section>
 
-            <!-- Experience Section -->
-            <section class="section" id="experience">
-                <h2 class="section-title">Experience</h2>
-                <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-header">
-                                <div class="timeline-title-group">
-                                    <h3 class="timeline-role">Cloud Engineer</h3>
-                                    <span class="timeline-company">@ P3 Group</span>
-                                </div>
-                                <span class="timeline-date">Aug 2026 – Present</span>
-                            </div>
-                            <ul class="timeline-bullets">
-                                <li>Joined P3 Group as a Cloud Engineer, focusing on multi-cloud automation and platform reliability.</li>
-                                <li>Earned GCP Digital Leader and Microsoft Azure Fundamentals (AZ-900) certifications.</li>
-                            </ul>
-                        </div>
-                    <div class="timeline-item">
-                        <div class="timeline-header">
-                            <div class="timeline-title-group">
-                                <h3 class="timeline-role">DevOps Engineer</h3>
-                                <span class="timeline-company">@ Jotform</span>
-                            </div>
-                            <span class="timeline-date">Nov 2023 – Jul 2024</span>
-                        </div>
-                        <ul class="timeline-bullets">
-                            <li>Developed an automated GitHub pull request management tool using Golang, significantly reducing manual review effort.</li>
-                            <li>Diagnosed and resolved production issues involving databases, RabbitMQ connections, and UI components in a legacy PHP system.</li>
-                            <li>Provisioned and managed GCP infrastructure using Terraform, transitioning environments to full Infrastructure as Code and reducing provisioning time.</li>
-                        </ul>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-header">
-                            <div class="timeline-title-group">
-                                <h3 class="timeline-role">DevOps Intern</h3>
-                                <span class="timeline-company">@ Jotform</span>
-                            </div>
-                            <span class="timeline-date">Jul 2023 – Sep 2023</span>
-                        </div>
-                        <ul class="timeline-bullets">
-                            <li>Designed and implemented a Linux From Scratch (LFS)-based system architecture to deepen low-level OS understanding.</li>
-                            <li>Automated infrastructure deployment on GCP using Terraform and Ansible.</li>
-                            <li>Contributed to CI/CD pipeline development with automated build, test, and deployment workflows.</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
             <!-- Skills Section -->
             <section class="section" id="skills">
                 <h2 class="section-title">Skills</h2>
@@ -1500,11 +1609,36 @@
                                 <img src="https://cdn.simpleicons.org/ansible/60a5fa" alt="Ansible" onerror="this.style.display='none'">
                                 Ansible
                             </span>
+                            <span class="tech-badge">
+                                <img src="https://cdn.simpleicons.org/terragrunt/60a5fa" alt="Terragrunt" onerror="this.style.display='none'">
+                                Terragrunt
+                            </span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <p class="skill-label">Data Platforms</p>
+                        <div class="skill-tags">
+                            <span class="tech-badge">
+                                <img src="https://cdn.simpleicons.org/databricks/60a5fa" alt="Databricks" onerror="this.style.display='none'">
+                                Databricks
+                            </span>
+                            <span class="tech-badge">
+                                <img src="https://cdn.simpleicons.org/delta/60a5fa" alt="Delta Lake" onerror="this.style.display='none'">
+                                Delta Lake
+                            </span>
+                            <span class="tech-badge">
+                                <img src="https://cdn.simpleicons.org/clickhouse/60a5fa" alt="ClickHouse" onerror="this.style.display='none'">
+                                ClickHouse
+                            </span>
                         </div>
                     </div>
                     <div class="skill-group">
                         <p class="skill-label">CI/CD</p>
                         <div class="skill-tags">
+                            <span class="tech-badge">
+                                <img src="https://cdn.simpleicons.org/azuredevops/60a5fa" alt="Azure DevOps" onerror="this.style.display='none'">
+                                Azure DevOps
+                            </span>
                             <span class="tech-badge">
                                 <img src="https://cdn.simpleicons.org/githubactions/60a5fa" alt="GitHub Actions" onerror="this.style.display='none'">
                                 GitHub Actions
@@ -1555,6 +1689,10 @@
                                 <img src="https://cdn.simpleicons.org/go/60a5fa" alt="Go" onerror="this.style.display='none'">
                                 Go
                             </span>
+                            <span class="tech-badge">
+                                <img src="https://cdn.simpleicons.org/typescript/60a5fa" alt="TypeScript" onerror="this.style.display='none'">
+                                TypeScript
+                            </span>
                         </div>
                     </div>
                     <div class="skill-group">
@@ -1589,6 +1727,17 @@
             <section class="section" id="certifications">
                 <h2 class="section-title">Certifications</h2>
                 <div class="projects-grid">
+                    <div class="project-card" style="cursor: default;">
+                        <h3 class="project-title">Microsoft Azure Administrator Associate (AZ-104)</h3>
+                        <p class="project-desc">AZ-104 — Issued Nov 2026.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">
+                                <img src="https://cdn.simpleicons.org/microsoftazure/60a5fa" alt="Azure" onerror="this.style.display='none'">
+                                Microsoft Certified
+                            </span>
+                        </div>
+                    </div>
+
                     <div class="project-card" style="cursor: default;">
                         <h3 class="project-title">GCP Digital Leader</h3>
                         <p class="project-desc">Google Cloud Digital Leader — Issued Aug 2026.</p>
@@ -1628,11 +1777,11 @@
             <a href="#blog" class="section-dot" data-section="blog">
                 <span class="dot-label">Blog</span>
             </a>
-            <a href="#projects" class="section-dot" data-section="projects">
-                <span class="dot-label">Projects</span>
-            </a>
             <a href="#experience" class="section-dot" data-section="experience">
                 <span class="dot-label">Experience</span>
+            </a>
+            <a href="#projects" class="section-dot" data-section="projects">
+                <span class="dot-label">Projects</span>
             </a>
             <a href="#skills" class="section-dot" data-section="skills">
                 <span class="dot-label">Skills</span>
@@ -1658,7 +1807,7 @@
                 return typeof count === 'number' ? count : parseInt(count, 10) || 0;
             } catch (error) {
                 console.error('Failed to fetch visitor count:', error);
-                return 0;
+                return null;
             }
         }
 
@@ -1666,10 +1815,8 @@
             const counterElement = document.getElementById('visitor-count');
             if (!counterElement) return;
             fetchVisitorCount().then(count => {
-                const formattedCount = typeof count === 'number'
-                    ? count.toLocaleString('en-US')
-                    : count;
-                counterElement.textContent = formattedCount;
+                // null = API unreachable (e.g. local preview is blocked by the Lambda origin check)
+                counterElement.textContent = count === null ? '—' : count.toLocaleString('en-US');
             });
         }
 
@@ -1818,7 +1965,7 @@
                     `https://dev.to/api/articles?username=tahayagizguler&t=${Date.now()}`
                 );
                 if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                
+
                 const articles = await response.json();
                 if (!articles.length) throw new Error('No articles returned');
 
@@ -1859,9 +2006,9 @@
             link.innerHTML = `
                 <div class="blog-item-title">${escapeHtml(article.title)}</div>
                 <div class="blog-item-meta">
-                    <span>📖 ${article.reading_time_minutes || 0} min read</span>
-                    <span>·</span>
                     <span>${formattedDate}</span>
+                    <span>·</span>
+                    <span>${article.reading_time_minutes || 1} min read</span>
                 </div>
             `;
 
